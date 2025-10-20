@@ -1,0 +1,90 @@
+<div class="card border-warning shadow-sm my-3">
+  <div class="card-body">
+    <h2 class="card-title text-warning text-center mb-2">Esercizio 3</h2>
+    <p class="text-secondary text-center">
+      Crea un componente chiamato <strong>esercizio3</strong> che gestisca un elenco di studenti.
+      Ogni studente ha un <em>nome</em>, un <em>cognome</em> e un <em>voto</em>.  
+      L’interfaccia deve permettere di <strong>aggiungere</strong> ed <strong>eliminare</strong> studenti.
+    </p>
+
+    <!-- FORM -->
+    <form class="row g-3 align-items-end mb-4" (ngSubmit)="addStudent()">
+      <div class="col-md-4">
+        <label for="name" class="form-label">Nome</label>
+        <input
+          id="name"
+          type="text"
+          class="form-control"
+          placeholder="Inserisci nome"
+          [(ngModel)]="newStudent.name"
+          name="name"
+          required
+        />
+      </div>
+
+      <div class="col-md-4">
+        <label for="surname" class="form-label">Cognome</label>
+        <input
+          id="surname"
+          type="text"
+          class="form-control"
+          placeholder="Inserisci cognome"
+          [(ngModel)]="newStudent.surname"
+          name="surname"
+          required
+        />
+      </div>
+
+      <div class="col-md-2">
+        <label for="grade" class="form-label">Voto</label>
+        <input
+          id="grade"
+          type="number"
+          class="form-control"
+          placeholder="0–10"
+          [(ngModel)]="newStudent.grade"
+          name="grade"
+          min="0"
+          max="10"
+          required
+        />
+      </div>
+
+      <div class="col-md-2 text-center">
+        <button type="submit" class="btn btn-outline-warning w-100">Aggiungi</button>
+      </div>
+    </form>
+
+    <!-- TABELLA -->
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-warning">
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Cognome</th>
+            <th>Voto</th>
+            <th>Azioni</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of students; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.surname }}</td>
+            <td>{{ student.grade }}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-danger" (click)="removeStudent(i)">
+                <i class="bi bi-trash"></i> Rimuovi
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="students.length === 0" class="alert alert-warning text-center">
+      Nessuno studente disponibile 😔
+    </div>
+  </div>
+</div>

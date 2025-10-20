@@ -1,6 +1,26 @@
-<div style="border:2px dashed #1e90ff; padding:12px; margin:12px 0;">
-    <h1>Esercizio 1</h1>
-    <img *ngIf="isImageShown" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQisfesjDXSW3eL0GYjKkKkeQ1y7v4CzlRxdA&s" alt="">
-    <p *ngIf="isImageShown">Remember, stay out of the fire. Super high level tactic, remember that, yeah?</p>
-    <button (click)="showImage()">Show Image</button>
+<div class="card border-info shadow-sm my-3">
+  <div class="card-body text-center">
+    <h2 class="card-title text-info mb-2">Esercizio 1</h2>
+    <p class="text-secondary">
+      Crea un componente chiamato <strong>esercizio1</strong> e realizza un esempio di utilizzo della direttiva
+      <code>*ngIf</code>.
+    </p>
+
+    <div class="my-3">
+      <img
+        *ngIf="isImageShown"
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQisfesjDXSW3eL0GYjKkKkeQ1y7v4CzlRxdA&s"
+        alt="Funny quote image"
+        class="img-fluid rounded shadow-sm"
+      />
+
+      <p *ngIf="isImageShown" class="mt-2 fst-italic text-muted">
+        "Remember, stay out of the fire. Super high level tactic, remember that, yeah?"
+      </p>
+    </div>
+
+    <button class="btn btn-outline-info" (click)="showImage()">
+      {{ isImageShown ? 'Hide Image' : 'Show Image' }}
+    </button>
+  </div>
 </div>

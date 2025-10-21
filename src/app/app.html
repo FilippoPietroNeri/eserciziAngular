@@ -24,3 +24,27 @@
     </div>
   </div>
 </div>
+
+<hr>
+
+<app-componente1 [testo]="messaggio"></app-componente1>
+
+<hr>
+
+<div class="container my-4">
+  <div class="text-center mb-4">
+    <h1 class="text-primary">Bacheca dei Post</h1>
+    <p class="text-muted">Post pubblicati: {{ filteredPost.length }}</p>
+  </div>
+
+  <div class="d-flex flex-column gap-3">
+    <app-post
+      *ngFor="let p of posts"
+      [titolo]="p.titolo"
+      [testo]="p.testo">
+    </app-post>
+    <div *ngIf="posts.length === 0" class="alert alert-warning text-center">
+      Nessuno post disponibile 😔
+    </div>
+  </div>
+</div>

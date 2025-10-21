@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-componente1',
@@ -8,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './componente1.css'
 })
 export class Componente1 {
-
+  @Input() testo = '';
 }

@@ -15,10 +15,7 @@ interface Student {
   styleUrl: './esercizio3.css'
 })
 export class Esercizio3 {
-  students: Student[] = [
-    { name: "Marco", surname: "Sampietro", grade: 6 },
-    { name: "Filippo Pietro", surname: "Neri", grade: 6 },
-  ]
+  students: Student[] = []
 
   newStudent: Student = { name: '', surname: '', grade: 0 };
 
